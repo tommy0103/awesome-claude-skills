@@ -1,0 +1,2444 @@
+/* ============================================================
+   Prism — Notion Theme
+   Colors, typography, spacing, borders, shadows, transitions
+   ============================================================ */
+
+/* --- Variables -------------------------------------------- */
+
+:root {
+  --p-font-display: 'Georgia', 'Source Serif Pro', 'Iowan Old Style', serif;
+  --p-font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Roboto, sans-serif;
+  --p-font-mono: 'SF Mono', 'Fira Code', 'Cascadia Code', ui-monospace, Menlo, Consolas, monospace;
+
+  --p-bg: #ffffff;
+  --p-bg-secondary: #f7f6f3;
+  --p-bg-tertiary: #f1f1ef;
+  --p-bg-hover: #ebebea;
+  --p-surface: #ffffff;
+  --p-text: #37352f;
+  --p-text-secondary: #787774;
+  --p-text-light: #9b9a97;
+  --p-border: #e9e9e7;
+  --p-border-strong: #d3d3d0;
+  --p-divider: #e9e9e7;
+
+  --p-accent: #2eaadc;
+  --p-accent-text: #0b6e99;
+  --p-accent-bg: #e7f3f8;
+
+  --p-success: #4daa57;
+  --p-success-text: #2b6e32;
+  --p-success-bg: #edf8ee;
+  --p-warning:      #e8833a;
+  --p-warning-text: #b85c0a;
+  --p-warning-bg:   #fdecd2;
+  --p-danger: #e03e3e;
+  --p-danger-text: #982525;
+  --p-danger-bg: #fce4e4;
+  --p-info: #529cca;
+  --p-info-text: #2e6b96;
+  --p-info-bg: #e7f3f8;
+  --p-purple: #9065b0;
+  --p-purple-text: #6940a5;
+  --p-purple-bg: #f3e8fb;
+
+  --p-space-1: 2px;
+  --p-space-2: 4px;
+  --p-space-3: 8px;
+  --p-space-4: 12px;
+  --p-space-5: 16px;
+  --p-space-6: 24px;
+  --p-space-7: 32px;
+  --p-space-8: 48px;
+
+  --p-radius: 6px;
+  --p-radius-lg: 10px;
+
+  --p-shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+  --p-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --p-shadow-lg: 0 4px 12px rgba(0,0,0,0.08);
+
+  --p-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --p-duration: 200ms;
+  --p-duration-fast: 140ms;
+}
+
+[data-theme="dark"] {
+  --p-bg: #191919;
+  --p-bg-secondary: #202020;
+  --p-bg-tertiary: #2a2a2a;
+  --p-bg-hover: #333333;
+  --p-surface: #252525;
+  --p-text: #e3e2df;
+  --p-text-secondary: #9b9a97;
+  --p-text-light: #6b6b6b;
+  --p-border: #333333;
+  --p-border-strong: #444444;
+  --p-divider: #333333;
+
+  --p-accent: #58c4e0;
+  --p-accent-text: #8ed5e8;
+  --p-accent-bg: #1a3038;
+  --p-success: #5fc46a;
+  --p-success-text: #8de096;
+  --p-success-bg: #1a2e1c;
+  --p-warning: #dda74e;
+  --p-warning-text: #e8c57a;
+  --p-warning-bg: #2e2614;
+  --p-danger: #e86060;
+  --p-danger-text: #f09090;
+  --p-danger-bg: #2e1a1a;
+  --p-info: #68aed4;
+  --p-info-text: #90c6e4;
+  --p-info-bg: #1a2a36;
+  --p-purple: #b088cc;
+  --p-purple-text: #c8a8e0;
+  --p-purple-bg: #281e36;
+
+  --p-shadow-sm: 0 1px 2px rgba(0,0,0,0.2);
+  --p-shadow: 0 1px 3px rgba(0,0,0,0.3), 0 1px 2px rgba(0,0,0,0.2);
+  --p-shadow-lg: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --p-bg: #191919;
+    --p-bg-secondary: #202020;
+    --p-bg-tertiary: #2a2a2a;
+    --p-bg-hover: #333333;
+    --p-surface: #252525;
+    --p-text: #e3e2df;
+    --p-text-secondary: #9b9a97;
+    --p-text-light: #6b6b6b;
+    --p-border: #333333;
+    --p-border-strong: #444444;
+    --p-divider: #333333;
+    --p-accent: #58c4e0;
+    --p-accent-text: #8ed5e8;
+    --p-accent-bg: #1a3038;
+    --p-success: #5fc46a;
+    --p-success-text: #8de096;
+    --p-success-bg: #1a2e1c;
+    --p-warning: #dda74e;
+    --p-warning-text: #e8c57a;
+    --p-warning-bg: #2e2614;
+    --p-danger: #e86060;
+    --p-danger-text: #f09090;
+    --p-danger-bg: #2e1a1a;
+    --p-info: #68aed4;
+    --p-info-text: #90c6e4;
+    --p-info-bg: #1a2a36;
+    --p-purple: #b088cc;
+    --p-purple-text: #c8a8e0;
+    --p-purple-bg: #281e36;
+    --p-shadow-sm: 0 1px 2px rgba(0,0,0,0.2);
+    --p-shadow: 0 1px 3px rgba(0,0,0,0.3), 0 1px 2px rgba(0,0,0,0.2);
+    --p-shadow-lg: 0 4px 12px rgba(0,0,0,0.4);
+  }
+}
+
+/* --- Base (`.prism` root) --------------------------------- */
+
+.prism {
+  font-family: var(--p-font-body);
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--p-text);
+  background: var(--p-bg);
+  max-width: 780px;
+  padding: var(--p-space-8) var(--p-space-6);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.prism-full {
+  max-width: none;
+}
+
+/* --- Typography ------------------------------------------- */
+
+.prism h1, .prism h2, .prism h3, .prism h4 {
+  font-family: var(--p-font-display);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--p-text);
+  margin: 0;
+}
+
+.prism h1 {
+  font-size: 32px;
+  letter-spacing: -0.02em;
+  margin-bottom: var(--p-space-3);
+}
+
+.prism h2 {
+  font-size: 24px;
+  letter-spacing: -0.01em;
+  margin-top: var(--p-space-8);
+  margin-bottom: var(--p-space-5);
+  padding-bottom: var(--p-space-3);
+  border-bottom: 1px solid var(--p-divider);
+}
+
+.prism h3 {
+  font-size: 19px;
+  margin-top: var(--p-space-7);
+  margin-bottom: var(--p-space-4);
+}
+
+.prism h4 {
+  font-size: 16px;
+  font-family: var(--p-font-body);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--p-text-secondary);
+  margin-top: var(--p-space-6);
+  margin-bottom: var(--p-space-4);
+}
+
+.prism p {
+  margin: 0 0 var(--p-space-5);
+}
+
+.prism-subtitle {
+  font-size: 18px;
+  color: var(--p-text-secondary);
+  margin-bottom: var(--p-space-7);
+  line-height: 1.5;
+}
+
+.prism-lead {
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--p-text);
+}
+
+.prism a {
+  color: var(--p-accent-text);
+  text-decoration: underline;
+  text-decoration-color: var(--p-border);
+  text-underline-offset: 2px;
+  transition: text-decoration-color var(--p-duration-fast) var(--p-ease);
+}
+
+.prism a:hover {
+  text-decoration-color: var(--p-accent-text);
+}
+
+.prism hr {
+  border: none;
+  border-top: 1px solid var(--p-divider);
+  margin: var(--p-space-7) 0;
+}
+
+.prism strong {
+  font-weight: 600;
+}
+
+.prism code {
+  font-family: var(--p-font-mono);
+  font-size: 0.88em;
+  background: var(--p-bg-secondary);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* --- Section ---------------------------------------------- */
+
+.prism-section {
+  margin-bottom: var(--p-space-8);
+}
+
+.prism-section:last-child {
+  margin-bottom: 0;
+}
+
+/* --- Card ------------------------------------------------- */
+
+.prism-card {
+  background: var(--p-surface);
+  border: 1px solid var(--p-border);
+  border-radius: var(--p-radius-lg);
+  padding: var(--p-space-6);
+  margin-bottom: var(--p-space-5);
+  box-shadow: var(--p-shadow-sm);
+}
+
+.prism-card-header {
+  gap: var(--p-space-4);
+  margin-bottom: var(--p-space-4);
+}
+
+.prism-card-title {
+  font-family: var(--p-font-display);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 0;
+}
+
+.prism-card-body {
+  color: var(--p-text-secondary);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.prism-card-body p:last-child {
+  margin-bottom: 0;
+}
+
+.prism-card-footer {
+  margin-top: var(--p-space-5);
+  padding-top: var(--p-space-4);
+  border-top: 1px solid var(--p-border);
+  gap: var(--p-space-3);
+  font-size: 14px;
+  color: var(--p-text-light);
+}
+
+/* --- Decision --------------------------------------------- */
+
+.prism-decision {
+  background: var(--p-surface);
+  border: 1px solid var(--p-border);
+  border-radius: var(--p-radius-lg);
+  padding: var(--p-space-6);
+  margin-bottom: var(--p-space-5);
+}
+
+.prism-decision::before {
+  top: 12px;
+  bottom: 12px;
+  width: 3px;
+  border-radius: 0 2px 2px 0;
+  background: var(--p-accent);
+}
+
+.prism-decision[data-status="approved"]::before { background: var(--p-success); }
+.prism-decision[data-status="rejected"]::before { background: var(--p-danger); }
+.prism-decision[data-status="exploring"]::before { background: var(--p-warning); }
+.prism-decision[data-status="pending"]::before { background: var(--p-text-light); }
+
+.prism-decision-header {
+  gap: var(--p-space-3);
+  margin-bottom: var(--p-space-4);
+}
+
+.prism-decision-title {
+  font-family: var(--p-font-display);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.prism-decision-verdict {
+  font-size: 14px;
+  font-weight: 700;
+  padding: 3px 12px;
+  border-radius: 999px;
+}
+
+.prism-decision[data-status="approved"] .prism-decision-verdict {
+  color: var(--p-success-text);
+  background: var(--p-success-bg);
+}
+
+.prism-decision[data-status="rejected"] .prism-decision-verdict {
+  color: var(--p-danger-text);
+  background: var(--p-danger-bg);
+}
+
+.prism-decision[data-status="exploring"] .prism-decision-verdict {
+  color: var(--p-warning-text);
+  background: var(--p-warning-bg);
+}
+
+.prism-decision[data-status="pending"] .prism-decision-verdict {
+  color: var(--p-text-secondary);
+  background: var(--p-bg-secondary);
+}
+
+.prism-decision-body {
+  color: var(--p-text-secondary);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.prism-decision-body p:last-child {
+  margin-bottom: 0;
+}
+
+/* --- Callout ---------------------------------------------- */
+
+.prism-callout {
+  gap: var(--p-space-4);
+  padding: var(--p-space-4) var(--p-space-5);
+  border-radius: var(--p-radius);
+  margin-bottom: var(--p-space-5);
+  font-size: 15px;
+  line-height: 1.6;
+  background: var(--p-surface);
+  color: var(--p-text);
+  border: 1px solid var(--p-border);
+  border-left: 3px solid var(--p-text-light);
+}
+
+.prism-callout-icon {
+  width: 22px;
+  height: 22px;
+  font-size: 16px;
+  line-height: 1.4;
+  margin-top: 1px;
+}
+
+.prism-callout-content p:last-child {
+  margin-bottom: 0;
+}
+
+.prism-callout.info    { border-left-color: var(--p-info); }
+.prism-callout.success { border-left-color: var(--p-success); }
+.prism-callout.warning { border-left-color: var(--p-warning); }
+.prism-callout.danger  { border-left-color: var(--p-danger); }
+.prism-callout.purple  { border-left-color: var(--p-purple); }
+
+/* --- Collapse (styled <details>) -------------------------- */
+
+.prism-collapse {
+  border: 1px solid var(--p-border);
+  border-radius: var(--p-radius);
+  margin-bottom: var(--p-space-3);
+}
+
+.prism-collapse + .prism-collapse {
+  margin-top: calc(-1 * var(--p-space-3) + 1px);
+}
+
+.prism-collapse > summary {
+  gap: var(--p-space-3);
+  padding: var(--p-space-4) var(--p-space-5);
+  font-size: 15px;
+  font-weight: 500;
+  transition: background var(--p-duration-fast) var(--p-ease);
+}
+
+.prism-collapse > summary:hover {
+  background: var(--p-bg-hover);
+}
+
+.prism-collapse > summary::before {
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid var(--p-text-secondary);
+  border-bottom: 1.5px solid var(--p-text-secondary);
+  transform: rotate(-45deg);
+  transition: transform var(--p-duration) var(--p-ease);
+}
+
+.prism-collapse[open] > summary::before {
+  transform: rotate(45deg);
+}
+
+.prism-collapse-body {
+  transition: grid-template-rows var(--p-duration) var(--p-ease);
+}
+
+.prism-collapse-body > .prism-collapse-inner {
+  padding: 0 var(--p-space-5) 0;
+}
+
+.prism-collapse[open] > .prism-collapse-body > .prism-collapse-inner {
+  padding-bottom: var(--p-space-5);
+}
+
+.prism-collapse-body .prism-collapse-inner {
+  font-size: 15px;
+  color: var(--p-text-secondary);
+  line-height: 1.6;
+  border-top: 1px solid var(--p-border);
+}
+
+.prism-collapse-inner > :first-child {
+  margin-top: var(--p-space-4);
+}
+
+.prism-collapse-inner > :last-child {
+  margin-bottom: 0;
+}
+
+.prism-collapse.borderless {
+  border: none;
+  border-radius: 0;
+}
+
+.prism-collapse.borderless > summary {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.prism-collapse.borderless > .prism-collapse-body .prism-collapse-inner {
+  padding-left: 0;
+  padding-right: 0;
+  border-top: none;
+}
+
+/* --- Collapse group (accordion) --------------------------- */
+
+.prism-collapse-group {
+  border: 1px solid var(--p-border);
+  border-radius: var(--p-radius-lg);
+}
+
+.prism-collapse-group > .prism-collapse {
+  border: none;
+  border-radius: 0;
+  margin: 0;
+}
+
+.prism-collapse-group > .prism-collapse + .prism-collapse {
+  margin-top: 0;
+  border-top: 1px solid var(--p-border);
+}
+
+/* --- Badge / Tag ------------------------------------------ */
+
+.prism-badge {
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 1px 8px;
+  border-radius: 999px;
+  line-height: 1.7;
+  background: var(--p-bg-secondary);
+  color: var(--p-text-secondary);
+}
+
+.prism-badge.accent  { background: var(--p-accent-bg); color: var(--p-accent-text); }
+.prism-badge.success { background: var(--p-success-bg); color: var(--p-success-text); }
+.prism-badge.warning { background: var(--p-warning-bg); color: var(--p-warning-text); }
+.prism-badge.danger  { background: var(--p-danger-bg); color: var(--p-danger-text); }
+.prism-badge.info    { background: var(--p-info-bg); color: var(--p-info-text); }
+.prism-badge.purple  { background: var(--p-purple-bg); color: var(--p-purple-text); }
+
+.prism-tag {
+  font-size: 13px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--p-bg-secondary);
+  color: var(--p-text-secondary);
+  font-family: var(--p-font-mono);
+  letter-spacing: -0.01em;
+}
+
+/* --- Reference Chip (inline anchor) ----------------------- */
+
+.prism-ref {
+  gap: 4px;
+  font-size: 14px;
+  font-family: var(--p-font-mono);
+  color: var(--p-accent-text);
+  background: var(--p-accent-bg);
+  padding: 2px 8px;
+  border-radius: 4px;
+  transition: background var(--p-duration-fast) var(--p-ease);
+}
+
+.prism-ref:hover {
+  background: var(--p-bg-hover);
+}
+
+.prism-ref::before {
+  content: '\2192';
+  font-size: 12px;
+  opacity: 0.6;
+}
+
+/* --- Source Block (expandable reference) ------------------- */
+
+.prism-source {
+  border: 1px solid var(--p-border);
+  border-radius: var(--p-radius);
+  margin: var(--p-space-3) 0 var(--p-space-5);
+  background: var(--p-bg-secondary);
+}
+
+.prism-source > summary {
+  gap: var(--p-space-3);
+  padding: var(--p-space-3) var(--p-space-4);
+  font-family: var(--p-font-mono);
+  font-size: 13px;
+  color: var(--p-text-secondary);
+  transition: background var(--p-duration-fast) var(--p-ease);
+}
+
+.prism-source > summary:hover {
+  background: var(--p-bg-hover);
+}
+
+.prism-source > summary::before {
+  width: 5px;
+  height: 5px;
+  border-right: 1.5px solid var(--p-text-light);
+  border-bottom: 1.5px solid var(--p-text-light);
+  transform: rotate(-45deg);
+  transition: transform var(--p-duration) var(--p-ease);
+}
+
+.prism-source[open] > summary::before {
+  transform: rotate(45deg);
+}
+
+.prism-source > summary .prism-source-lang {
+  font-size: 12px;
+  color: var(--p-text-light);
+}
+
+.prism-source-body {
+  transition: grid-template-rows var(--p-duration) var(--p-ease);
+}
+
+.prism-source-body pre {
+  padding: var(--p-space-3) var(--p-space-4);
+  font-family: var(--p-font-mono);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--p-text);
+  border-top: 1px solid var(--p-border);
+}
+
+.prism-source-body pre code {
+  background: none;
+  padding: 0;
+  font-size: inherit;
+}
+
+.prism-source-body .prism-source-note {
+  padding: var(--p-space-3) var(--p-space-5);
+  font-size: 14px;
+  color: var(--p-text-secondary);
+  line-height: 1.5;
+  border-top: 1px solid var(--p-border);
+}
+
+/* --- Key-Value -------------------------------------------- */
+
+.prism-kv {
+  gap: var(--p-space-2) var(--p-space-6);
+  font-size: 15px;
+  margin-bottom: var(--p-space-5);
+}
+
+.prism-kv dt {
+  color: var(--p-text-light);
+  font-weight: 500;
+}
+
+.prism-kv dd {
+  color: var(--p-text);
+}
+
+/* --- Steps / Timeline ------------------------------------- */
+
+.prism-steps {
+  position: relative;
+  list-style: none;
+  padding: 0 0 0 28px;
+  margin: var(--p-space-5) 0;
+  counter-reset: prism-step;
+}
+
+/* 轨道线 */
+.prism-steps::before {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: linear-gradient(
+    to bottom,
+    var(--p-accent) 0,
+    var(--p-accent) var(--progress, 50%),
+    var(--p-border-strong) var(--progress, 50%),
+    var(--p-border-strong) 100%
+  );
+}
+
+/* ---------- 单个 step ---------- */
+.prism-step {
+  position: relative;
+  padding: 0 0 var(--p-space-6);
+  counter-increment: prism-step;
+}
+.prism-step:last-child { padding-bottom: 0; }
+
+/* 节点(基于 progress) */
+.prism-step::before {
+  content: '';
+  position: absolute;
+  left: -28px;
+  top: 6px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--p-bg);
+  border: 2px solid var(--p-border-strong);
+  box-sizing: border-box;
+  z-index: 1;
+  transition: all 200ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+/* todo:默认空心灰圈,不需要规则 */
+.prism-step[data-progress="done"]::before {
+  background: var(--p-accent);
+  border-color: var(--p-accent);
+}
+.prism-step[data-progress="active"]::before {
+  background: var(--p-bg);
+  border-color: var(--p-accent);
+  border-width: 4px;
+  box-shadow: 0 0 0 3px var(--p-accent-bg);
+}
+
+/* flag:改变节点颜色基调,不改变形态 */
+.prism-step[data-flag="warning"]::before { border-color: var(--p-warning); }
+.prism-step[data-flag="warning"][data-progress="done"]::before { background: var(--p-warning); }
+.prism-step[data-flag="warning"][data-progress="active"]::before { box-shadow: 0 0 0 3px var(--p-warning-bg); }
+
+.prism-step[data-flag="danger"]::before { border-color: var(--p-danger); }
+.prism-step[data-flag="danger"][data-progress="done"]::before { background: var(--p-danger); }
+.prism-step[data-flag="danger"][data-progress="active"]::before { box-shadow: 0 0 0 3px var(--p-danger-bg); }
+
+.prism-step[data-flag="success"]::before { border-color: var(--p-success); }
+.prism-step[data-flag="success"][data-progress="done"]::before { background: var(--p-success); }
+.prism-step[data-flag="success"][data-progress="active"]::before { box-shadow: 0 0 0 3px var(--p-success-bg); }
+
+.prism-step[data-flag="info"]::before { border-color: var(--p-info); }
+.prism-step[data-flag="info"][data-progress="done"]::before { background: var(--p-info); }
+.prism-step[data-flag="info"][data-progress="active"]::before { box-shadow: 0 0 0 3px var(--p-info-bg); }
+
+/* ---------- 内容区 ---------- */
+.prism-step-num {
+  font-family: var(--p-font-mono);
+  font-size: 11px;
+  color: var(--p-text-light);
+  letter-spacing: 0.06em;
+  margin-bottom: 2px;
+  display: flex;
+  align-items: center;
+  gap: var(--p-space-3);
+  min-height: 14px;  /* 没有 flag 时也保留高度,标题位置稳定 */
+}
+/* 用 counter 自动生成编号 */
+.prism-step-num::before {
+  content: 'STEP ' counter(prism-step, decimal-leading-zero);
+}
+
+.prism-step-flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--p-font-mono);
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 3px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+.prism-step-flag svg {
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+}
+.prism-step[data-flag="warning"] .prism-step-flag { color: var(--p-warning-text); background: var(--p-warning-bg); }
+.prism-step[data-flag="danger"]  .prism-step-flag { color: var(--p-danger-text);  background: var(--p-danger-bg); }
+.prism-step[data-flag="success"] .prism-step-flag { color: var(--p-success-text); background: var(--p-success-bg); }
+.prism-step[data-flag="info"]    .prism-step-flag { color: var(--p-info-text);    background: var(--p-info-bg); }
+
+.prism-step-title {
+  font-family: var(--p-font-display);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--p-text);
+  margin-bottom: 4px;
+  line-height: 1.35;
+}
+.prism-step[data-progress="todo"] .prism-step-title {
+  color: var(--p-text-secondary);
+}
+
+.prism-step-desc {
+  font-size: 14.5px;
+  color: var(--p-text-secondary);
+  line-height: 1.6;
+}
+
+/* 有 flag 时,desc 加左侧色条 */
+.prism-step[data-flag] .prism-step-desc {
+  padding-left: 10px;
+  border-left: 2px solid var(--p-border);
+  margin-top: 6px;
+}
+.prism-step[data-flag="warning"] .prism-step-desc { border-left-color: var(--p-warning); }
+.prism-step[data-flag="danger"]  .prism-step-desc { border-left-color: var(--p-danger); }
+.prism-step[data-flag="success"] .prism-step-desc { border-left-color: var(--p-success); }
+.prism-step[data-flag="info"]    .prism-step-desc { border-left-color: var(--p-info); }
+
+/* --- Bar Chart -------------------------------------------- */
+
+.prism-bars {
+  gap: var(--p-space-3);
+  margin-bottom: var(--p-space-5);
+}
+
+.prism-bar {
+  grid-template-columns: 100px 1fr auto;
+  gap: var(--p-space-4);
+  font-size: 14px;
+}
+
+.prism-bar-label {
+  color: var(--p-text-secondary);
+  font-weight: 500;
+}
+
+.prism-bar-track {
+  height: 8px;
+  background: var(--p-bg-secondary);
+  border-radius: 999px;
+}
+
+.prism-bar-fill {
+  border-radius: 999px;
+  background: var(--p-accent);
+  transition: width 600ms var(--p-ease);
+}
+
+.prism-bar-fill.success { background: var(--p-success); }
+.prism-bar-fill.warning { background: var(--p-warning); }
+.prism-bar-fill.danger  { background: var(--p-danger); }
+.prism-bar-fill.purple  { background: var(--p-purple); }
+
+.prism-bar-value {
+  min-width: 36px;
+  color: var(--p-text-light);
+  font-family: var(--p-font-mono);
+  font-size: 13px;
+}
+
+/* --- Stacked Bar ------------------------------------------ */
+
+.prism-stacked-bar {
+  margin-bottom: var(--p-space-5);
+}
+
+.prism-stacked-track {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--p-bg-secondary);
+}
+
+.prism-stacked-segment {
+  transition: width 600ms var(--p-ease);
+}
+
+.prism-stacked-segment.accent  { background: var(--p-accent); }
+.prism-stacked-segment.success { background: var(--p-success); }
+.prism-stacked-segment.warning { background: var(--p-warning); }
+.prism-stacked-segment.danger  { background: var(--p-danger); }
+.prism-stacked-segment.purple  { background: var(--p-purple); }
+.prism-stacked-segment.muted   { background: var(--p-bg-tertiary); }
+
+.prism-stacked-legend {
+  gap: var(--p-space-4);
+  margin-top: var(--p-space-3);
+  font-size: 13px;
+  color: var(--p-text-secondary);
+}
+
+.prism-stacked-legend-item {
+  gap: 6px;
+}
+
+.prism-stacked-legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+/* --- Proportion / Metric ---------------------------------- */
+
+.prism-metrics {
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--p-space-5);
+  margin-bottom: var(--p-space-6);
+}
+
+.prism-metric {
+  padding: var(--p-space-5);
+  background: var(--p-bg-secondary);
+  border-radius: var(--p-radius);
+}
+
+.prism-metric-value {
+  font-family: var(--p-font-display);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--p-text);
+}
+
+.prism-metric-label {
+  font-size: 13px;
+  color: var(--p-text-light);
+  margin-top: var(--p-space-2);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 500;
+}
+
+.prism-metric-delta {
+  font-size: 13px;
+  font-weight: 500;
+  margin-top: var(--p-space-2);
+}
+
+.prism-metric-delta.up   { color: var(--p-success-text); }
+.prism-metric-delta.down { color: var(--p-danger-text); }
+
+/* --- Table ------------------------------------------------ */
+
+.prism table {
+  font-size: 15px;
+  margin-bottom: var(--p-space-5);
+}
+
+.prism th {
+  font-weight: 600;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--p-text-light);
+  padding: var(--p-space-3) var(--p-space-4);
+  border-bottom: 1px solid var(--p-border-strong);
+}
+
+.prism td {
+  padding: var(--p-space-3) var(--p-space-4);
+  border-bottom: 1px solid var(--p-border);
+  color: var(--p-text-secondary);
+}
+
+.prism tr:last-child td {
+  border-bottom: none;
+}
+
+.prism tbody tr:hover {
+  background: var(--p-bg-secondary);
+}
+
+/* --- Code Block ------------------------------------------- */
+
+.prism-code {
+  margin-bottom: var(--p-space-5);
+  border-radius: var(--p-radius);
+  border: 1px solid var(--p-border);
+}
+
+.prism-code-header {
+  gap: var(--p-space-3);
+  padding: var(--p-space-3) var(--p-space-4);
+  background: var(--p-bg-secondary);
+  border-bottom: 1px solid var(--p-border);
+  font-family: var(--p-font-mono);
+  font-size: 13px;
+  color: var(--p-text-secondary);
+}
+
+.prism-code pre {
+  padding: var(--p-space-3) var(--p-space-4);
+  font-family: var(--p-font-mono);
+  font-size: 14px;
+  line-height: 1.6;
+  background: var(--p-bg-secondary);
+  color: var(--p-text);
+}
+
+.prism-code code {
+  background: none;
+  padding: 0;
+  border-radius: 0;
+  font-size: inherit;
+}
+
+/* --- Line Numbers ----------------------------------------- */
+
+.prism-line {
+  display: block;
+}
+
+.prism-has-lines .prism-line::before {
+  content: attr(data-line);
+  display: inline-block;
+  width: 3ch;
+  margin-right: var(--p-space-4);
+  text-align: right;
+  color: var(--p-text-light);
+  opacity: 0.5;
+  user-select: none;
+}
+
+.prism-copy-btn {
+  position: absolute;
+  top: var(--p-space-3);
+  right: var(--p-space-3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--p-text-light);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity var(--p-duration-fast) var(--p-ease), background var(--p-duration-fast) var(--p-ease);
+}
+
+pre:hover .prism-copy-btn {
+  opacity: 1;
+}
+
+.prism-copy-btn:hover {
+  background: var(--p-bg-hover);
+  color: var(--p-text);
+}
+
+/* --- TOC -------------------------------------------------- */
+
+.prism-toc {
+  top: 16px;
+  right: 16px;
+}
+
+.prism-toc-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--p-border);
+  border-radius: var(--p-radius);
+  background: var(--p-bg);
+  color: var(--p-text-secondary);
+  cursor: pointer;
+  box-shadow: var(--p-shadow);
+  margin-left: auto;
+  transition: background var(--p-duration-fast) var(--p-ease);
+}
+
+.prism-toc-toggle:hover {
+  background: var(--p-bg-hover);
+  color: var(--p-text);
+}
+
+.prism-toc-panel {
+  margin-top: 4px;
+  max-height: 70vh;
+  width: 240px;
+  padding: var(--p-space-4);
+  background: var(--p-bg);
+  border: 1px solid var(--p-border);
+  border-radius: var(--p-radius-lg);
+  box-shadow: var(--p-shadow-lg);
+}
+
+.prism-toc a {
+  font-size: 13px;
+  color: var(--p-text-secondary);
+  padding: 4px 0;
+  transition: color var(--p-duration-fast) var(--p-ease);
+}
+
+.prism-toc a:hover {
+  color: var(--p-text);
+}
+
+.prism-toc-sub {
+  padding-left: var(--p-space-4);
+}
+
+.prism-toc-sub a {
+  font-size: 12px;
+  color: var(--p-text-light);
+}
+
+/* --- Tabs ------------------------------------------------- */
+
+.prism-tabs {
+  margin-bottom: var(--p-space-5);
+  border: 1px solid var(--p-border);
+  border-radius: var(--p-radius-lg);
+  overflow: hidden;
+}
+
+.prism-tabs-header {
+  gap: 0;
+  border-bottom: 1px solid var(--p-border);
+  background: var(--p-bg-secondary);
+}
+
+.prism-tabs-btn {
+  padding: var(--p-space-3) var(--p-space-5);
+  font-size: 14px;
+  font-family: var(--p-font-body);
+  font-weight: 500;
+  color: var(--p-text-secondary);
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: color var(--p-duration-fast) var(--p-ease), border-color var(--p-duration-fast) var(--p-ease);
+}
+
+.prism-tabs-btn:hover {
+  color: var(--p-text);
+}
+
+.prism-tabs-btn.active {
+  color: var(--p-accent-text);
+  border-bottom-color: var(--p-accent);
+  background: var(--p-bg);
+}
+
+.prism-tabs-body {
+  padding: var(--p-space-5);
+}
+
+.prism-tab-pane > :last-child {
+  margin-bottom: 0;
+}
+
+/* --- Copy Button ------------------------------------------ */
+
+.prism-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: var(--p-space-2) var(--p-space-4);
+  font-size: 13px;
+  font-family: var(--p-font-body);
+  color: var(--p-accent-text);
+  background: var(--p-accent-bg);
+  border: 1px solid var(--p-accent);
+  border-radius: var(--p-radius);
+  cursor: pointer;
+  transition: background var(--p-duration-fast) var(--p-ease);
+}
+
+.prism-copy:hover {
+  background: var(--p-bg-hover);
+}
+
+.prism-copy-done {
+  color: var(--p-success-text);
+}
+
+/* --- Params ----------------------------------------------- */
+
+.prism-params {
+  background: var(--p-surface);
+  border: 1px solid var(--p-border);
+  border-radius: var(--p-radius-lg);
+  padding: var(--p-space-5);
+  margin-bottom: var(--p-space-5);
+}
+
+.prism-param {
+  grid-template-columns: 1fr auto;
+  gap: var(--p-space-2);
+  padding: var(--p-space-3) 0;
+  border-bottom: 1px solid var(--p-border);
+}
+
+.prism-param:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.prism-param:first-child {
+  padding-top: 0;
+}
+
+.prism-param-label {
+  grid-column: 1 / -1;
+}
+
+.prism-param-name {
+  font-size: 13px;
+  color: var(--p-text-secondary);
+}
+
+.prism-param-value {
+  font-size: 13px;
+  font-family: var(--p-font-mono);
+  color: var(--p-text);
+  font-weight: 600;
+}
+
+.prism-param-range {
+  -webkit-appearance: none;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--p-border);
+  outline: none;
+}
+
+.prism-param-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--p-accent);
+  cursor: pointer;
+}
+
+.prism-param-select {
+  padding: var(--p-space-2) var(--p-space-3);
+  font-size: 13px;
+  font-family: var(--p-font-body);
+  border: 1px solid var(--p-border);
+  border-radius: 4px;
+  background: var(--p-bg);
+  color: var(--p-text);
+}
+
+.prism-param-toggle-track {
+  width: 32px;
+  height: 18px;
+  border-radius: 9px;
+  background: var(--p-border-strong);
+  transition: background var(--p-duration-fast) var(--p-ease);
+}
+
+.prism-param-toggle.active .prism-param-toggle-track {
+  background: var(--p-accent);
+}
+
+.prism-param-toggle-thumb {
+  width: 14px;
+  height: 14px;
+  left: 2px;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background: white;
+  transition: left var(--p-duration-fast) var(--p-ease);
+  box-shadow: var(--p-shadow-sm);
+}
+
+.prism-param-toggle.active .prism-param-toggle-thumb {
+  left: 16px;
+}
+
+/* --- Pages ------------------------------------------------ */
+
+.prism-pages-bar {
+  background: none;
+  border-bottom: 1px solid var(--p-border);
+  padding: 0;
+  margin-bottom: var(--p-space-8);
+  gap: var(--p-space-7);
+}
+
+.prism-pages-btn {
+  padding: var(--p-space-4) 0;
+  font-size: 16px;
+  font-family: var(--p-font-body);
+  font-weight: 400;
+  color: var(--p-text-light);
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: color var(--p-duration-fast) var(--p-ease);
+}
+
+.prism-pages-btn:hover {
+  color: var(--p-text);
+}
+
+.prism-pages-btn.active {
+  color: var(--p-text);
+  font-weight: 600;
+  border-bottom-color: var(--p-text);
+}
+
+/* --- Flow / Architecture Diagram (v2 — fixed) ---------- */
+
+/* 外层:container 宿主 + 视觉容器 */
+.prism-flow {
+  container-type: inline-size;
+  container-name: prism-flow;
+
+  margin: var(--p-space-5) 0;
+  padding: var(--p-space-6) var(--p-space-4) var(--p-space-5);
+  border-radius: var(--p-radius-lg);
+  overflow-x: auto;
+  position: relative;
+
+  background:
+    linear-gradient(to left, var(--p-bg-secondary), transparent 24px) right / 100% 100% no-repeat,
+    var(--p-bg-secondary);
+}
+.prism-flow.vertical {
+  padding: var(--p-space-6);
+  background: var(--p-bg-secondary);
+}
+.prism-flow.plain {
+  background: transparent;
+  padding: var(--p-space-4) 0;
+}
+.prism-flow.plain.vertical {
+  background: transparent;
+}
+
+/* 内层:真正的 flex 容器 */
+.prism-flow-inner {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+.prism-flow.vertical .prism-flow-inner {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* 窄容器(≤ 480px)自动切纵向 —— 现在改成切 .prism-flow-inner */
+@container prism-flow (max-width: 480px) {
+  .prism-flow:not(.no-stack):not(.vertical) .prism-flow-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .prism-flow:not(.no-stack):not(.vertical) {
+    overflow-x: visible;
+  }
+}
+
+/* ---------- 节点 ---------- */
+.prism-flow-node {
+  position: relative;
+  padding: var(--p-space-3) var(--p-space-5);
+  border: 1px solid var(--p-border);
+  border-radius: var(--p-radius);
+  font-size: 14px;
+  font-weight: 500;
+  background: var(--p-surface);
+  color: var(--p-text);
+  box-shadow: var(--p-shadow-sm);
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--p-space-3);
+  flex-shrink: 0;
+  line-height: 1.3;
+}
+
+.prism-flow-node.store    { border-left: 3px solid var(--p-purple); }
+.prism-flow-node.external {
+  border-style: dashed;
+  background: var(--p-bg-secondary);
+  color: var(--p-text-secondary);
+}
+.prism-flow-node.decision { padding-right: var(--p-space-6); }
+.prism-flow-node.decision::after {
+  content: '';
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%) rotate(45deg);
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid var(--p-warning);
+}
+
+.prism-flow-node.accent  { border-left: 3px solid var(--p-accent); }
+.prism-flow-node.success { border-left: 3px solid var(--p-success); }
+.prism-flow-node.warning { border-left: 3px solid var(--p-warning); }
+.prism-flow-node.danger  { border-left: 3px solid var(--p-danger); }
+.prism-flow-node.purple  { border-left: 3px solid var(--p-purple); }
+
+.prism-flow-node.filled.accent  { background: var(--p-accent-bg);  color: var(--p-accent-text);  border-color: var(--p-accent); }
+.prism-flow-node.filled.success { background: var(--p-success-bg); color: var(--p-success-text); border-color: var(--p-success); }
+.prism-flow-node.filled.warning { background: var(--p-warning-bg); color: var(--p-warning-text); border-color: var(--p-warning); }
+.prism-flow-node.filled.danger  { background: var(--p-danger-bg);  color: var(--p-danger-text);  border-color: var(--p-danger); }
+.prism-flow-node.filled.purple  { background: var(--p-purple-bg);  color: var(--p-purple-text);  border-color: var(--p-purple); }
+
+.prism-flow-node-meta {
+  font-family: var(--p-font-mono);
+  font-size: 11px;
+  color: var(--p-text-light);
+  padding: 1px 6px;
+  background: var(--p-bg-secondary);
+  border-radius: 3px;
+  letter-spacing: -0.01em;
+}
+
+.prism-flow-node.has-subtitle {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 6px var(--p-space-5);
+}
+.prism-flow-node-title {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.prism-flow-node-subtitle {
+  font-family: var(--p-font-mono);
+  font-size: 11px;
+  color: var(--p-text-light);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+/* ---------- 箭头容器 ---------- */
+.prism-flow-arrow {
+  position: relative;
+  flex-shrink: 0;
+  color: var(--p-text-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+}
+
+/* 横向(默认) */
+.prism-flow:not(.vertical) .prism-flow-arrow {
+  width: 48px;
+  height: 16px;
+}
+/* 显式纵向 */
+.prism-flow.vertical .prism-flow-arrow {
+  width: 16px;
+  height: 36px;
+  margin-left: 22px;
+  align-self: flex-start;
+}
+/* 窄容器自动:箭头容器变纵向尺寸 */
+@container prism-flow (max-width: 480px) {
+  .prism-flow:not(.no-stack):not(.vertical) .prism-flow-arrow {
+    width: 16px;
+    height: 36px;
+    margin-left: 22px;
+    align-self: flex-start;
+  }
+}
+
+/* ---------- 双 SVG 切换 (dir-h / dir-v) ---------- */
+.prism-flow-arrow-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.prism-flow-arrow-svg.dir-v { display: none; }
+
+.prism-flow.vertical .prism-flow-arrow-svg.dir-h { display: none; }
+.prism-flow.vertical .prism-flow-arrow-svg.dir-v { display: block; }
+
+@container prism-flow (max-width: 480px) {
+  .prism-flow:not(.no-stack):not(.vertical) .prism-flow-arrow-svg.dir-h { display: none; }
+  .prism-flow:not(.no-stack):not(.vertical) .prism-flow-arrow-svg.dir-v { display: block; }
+}
+
+.prism-flow-arrow-svg .arrow-line {
+  stroke: currentColor;
+  stroke-width: 1.5;
+  fill: none;
+}
+.prism-flow-arrow-svg .arrow-head {
+  stroke: currentColor;
+  stroke-width: 1.5;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.prism-flow-arrow.thick { color: var(--p-text); }
+.prism-flow-arrow.thick .arrow-line,
+.prism-flow-arrow.thick .arrow-head { stroke-width: 2.5; }
+
+.prism-flow-arrow.dashed .arrow-line { stroke-dasharray: 4 3; }
+
+.prism-flow-arrow.async { color: var(--p-accent); }
+.prism-flow-arrow.async .arrow-line { stroke-dasharray: 2 3; }
+
+.prism-flow-arrow.fail  { color: var(--p-danger); }
+.prism-flow-arrow.fail::before {
+  content: '✗';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--p-font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--p-danger);
+  background: var(--p-bg-secondary);
+  padding: 0 3px;
+  line-height: 1;
+  z-index: 1;
+  border-radius: 2px;
+}
+.prism-flow.plain .prism-flow-arrow.fail::before {
+  background: var(--p-bg);
+}
+
+/* ---------- 标签 ---------- */
+.prism-flow-label {
+  position: absolute;
+  font-family: var(--p-font-mono);
+  font-size: 11px;
+  color: var(--p-text-light);
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  pointer-events: none;
+  max-width: 96px;
+  text-align: center;
+  white-space: normal;
+  width: max-content;
+}
+.prism-flow-label.terse {
+  white-space: nowrap;
+}
+
+/* 横向 label:挂箭头下方 */
+.prism-flow:not(.vertical) .prism-flow-label {
+  left: 50%;
+  top: calc(100% + 4px);
+  transform: translateX(-50%);
+}
+/* 纵向 label:挂箭头右侧 */
+.prism-flow.vertical .prism-flow-label {
+  left: calc(100% + 6px);
+  top: 50%;
+  transform: translateY(-50%);
+}
+/* 窄容器 container query:label 切右侧 */
+@container prism-flow (max-width: 480px) {
+  .prism-flow:not(.no-stack):not(.vertical) .prism-flow-label {
+    left: calc(100% + 6px);
+    top: 50%;
+    transform: translateY(-50%);
+  }
+}
+
+/* --- Grid Layout ------------------------------------------ */
+
+.prism-grid {
+  gap: var(--p-space-5);
+  margin-bottom: var(--p-space-5);
+}
+
+/* --- List ------------------------------------------------- */
+
+.prism-list {
+  margin-bottom: var(--p-space-5);
+}
+
+.prism-list li {
+  padding: var(--p-space-3) 0 var(--p-space-3) var(--p-space-6);
+  border-bottom: 1px solid var(--p-border);
+  font-size: 15px;
+}
+
+.prism-list li:last-child {
+  border-bottom: none;
+}
+
+.prism-list li::before {
+  left: 6px;
+  top: 15px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--p-text-light);
+}
+
+.prism-checklist li {
+  padding-left: var(--p-space-7);
+}
+
+.prism-checklist li::after {
+  left: 4px;
+  top: 12px;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--p-border-strong);
+  border-radius: 3px;
+}
+
+.prism-checklist li.checked::after {
+  background: var(--p-accent);
+  border-color: var(--p-accent);
+}
+
+.prism-checklist li.checked::before {
+  left: 8px;
+  top: 14.5px;
+  width: 4px;
+  height: 7px;
+  border: solid white;
+  border-width: 0 1.5px 1.5px 0;
+  background: none;
+  border-radius: 0;
+}
+
+/* --- Divider with label ----------------------------------- */
+
+.prism-divider {
+  gap: var(--p-space-4);
+  margin: var(--p-space-7) 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--p-text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.prism-divider::before,
+.prism-divider::after {
+  background: var(--p-divider);
+}
+
+/* --- Comparison ------------------------------------------- */
+
+.prism-compare {
+  grid-template-columns: 1fr 1fr;
+  gap: var(--p-space-5);
+  margin-bottom: var(--p-space-5);
+}
+
+.prism-compare-col {
+  padding: var(--p-space-5);
+  border-radius: var(--p-radius);
+  font-size: 15px;
+}
+
+.prism-compare-col.pro {
+  background: var(--p-success-bg);
+  border: 1px solid color-mix(in srgb, var(--p-success) 20%, transparent);
+}
+
+.prism-compare-col.con {
+  background: var(--p-danger-bg);
+  border: 1px solid color-mix(in srgb, var(--p-danger) 20%, transparent);
+}
+
+.prism-compare-col-title {
+  font-weight: 600;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: var(--p-space-3);
+}
+
+.prism-compare-col.pro .prism-compare-col-title { color: var(--p-success-text); }
+.prism-compare-col.con .prism-compare-col-title { color: var(--p-danger-text); }
+
+.prism-compare-col ul {
+  padding-left: var(--p-space-5);
+}
+
+.prism-compare-col li {
+  margin-bottom: var(--p-space-2);
+  line-height: 1.5;
+  color: var(--p-text);
+}
+
+/* --- Text Utilities --------------------------------------- */
+
+.prism-muted { color: var(--p-text-secondary); }
+.prism-light { color: var(--p-text-light); }
+.prism-small { font-size: 14px; }
+.prism-mono  { font-family: var(--p-font-mono); }
+.prism-serif { font-family: var(--p-font-display); }
+
+.prism-text-center { text-align: center; }
+.prism-text-right  { text-align: right; }
+
+/* --- File List -------------------------------------------- */
+
+/* --- File List (v2) ---------- */
+
+.prism-file-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--p-space-4);
+  margin: var(--p-space-5) 0;
+}
+
+/* ---------- Group(可选分组容器) ---------- */
+.prism-file-group {
+  border: 1px solid var(--p-border);
+  border-radius: var(--p-radius-lg);
+  overflow: hidden;
+  background: var(--p-bg);
+}
+
+.prism-file-group-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--p-border);
+  gap: 16px;
+}
+
+.prism-file-group-name {
+  font-family: var(--p-font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--p-text);
+}
+
+.prism-file-group-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-left: auto;
+  flex-wrap: wrap;
+}
+
+/* ---------- Legend ---------- */
+.prism-file-group-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-family: var(--p-font-mono);
+  font-size: 10px;
+  color: var(--p-text-light);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.prism-file-group-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.prism-file-group-legend-bar {
+  display: inline-block;
+  width: 3px;
+  height: 11px;
+  border-radius: 1px;
+}
+
+.prism-file-group-legend-item.is-added    .prism-file-group-legend-bar { background: var(--p-success); }
+.prism-file-group-legend-item.is-modified .prism-file-group-legend-bar { background: var(--p-warning); }
+.prism-file-group-legend-item.is-deleted  .prism-file-group-legend-bar { background: var(--p-danger); }
+
+/* ---------- Count ---------- */
+.prism-file-group-count {
+  font-family: var(--p-font-mono);
+  font-size: 11px;
+  color: var(--p-text-light);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* ---------- Files 容器 ---------- */
+.prism-file-group-files {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* ---------- 单个 File ---------- */
+.prism-file-item {
+  display: grid;
+  grid-template-columns: 3px 1fr;
+  gap: 14px;
+  padding: 10px 16px 10px 0;
+}
+
+.prism-file-item + .prism-file-item {
+  border-top: 1px solid var(--p-border);
+}
+
+.prism-file-item-bar {
+  background: var(--p-border-strong);
+}
+
+.prism-file-item.prism-file-added    .prism-file-item-bar { background: var(--p-success); }
+.prism-file-item.prism-file-modified .prism-file-item-bar { background: var(--p-warning); }
+.prism-file-item.prism-file-deleted  .prism-file-item-bar { background: var(--p-danger); }
+
+/* 无 status 时,左侧色条用 border-strong 作为占位 */
+/* (上面 .prism-file-item-bar 默认就是 border-strong) */
+
+.prism-file-item-body {
+  min-width: 0;
+}
+
+.prism-file-item-path {
+  font-family: var(--p-font-mono);
+  font-size: 13px;
+  color: var(--p-text);
+  font-weight: 500;
+  word-break: break-all;
+  line-height: 1.4;
+}
+
+.prism-file-item.prism-file-deleted .prism-file-item-path {
+  color: var(--p-text-light);
+  text-decoration: line-through;
+}
+
+.prism-file-item-purpose {
+  font-size: 13.5px;
+  color: var(--p-text-secondary);
+  line-height: 1.6;
+  margin-top: 3px;
+}
+
+/* ---------- 扁平模式:PFile 直接放在 PFileList 里(无 group) ---------- */
+.prism-file-list > .prism-file-item:first-child {
+  border-top: 1px solid var(--p-border);
+}
+.prism-file-list > .prism-file-item {
+  border-left: 1px solid var(--p-border);
+  border-right: 1px solid var(--p-border);
+  padding: 10px 16px 10px 0;
+}
+.prism-file-list > .prism-file-item:last-child {
+  border-bottom: 1px solid var(--p-border);
+  border-radius: 0 0 var(--p-radius-lg) var(--p-radius-lg);
+}
+.prism-file-list > .prism-file-item:first-child {
+  border-radius: var(--p-radius-lg) var(--p-radius-lg) 0 0;
+}
+
+/* --- Contrast --------------------------------------------- */
+
+.prism-contrast {
+  border: 1px solid var(--p-border);
+  border-radius: var(--p-radius-lg);
+  background: var(--p-surface);
+  box-shadow: var(--p-shadow-sm);
+  margin-bottom: var(--p-space-5);
+}
+
+.prism-contrast-header {
+  padding: var(--p-space-4) var(--p-space-5);
+  background: var(--p-bg-secondary);
+  border-bottom: 1px solid var(--p-border);
+  gap: var(--p-space-3);
+}
+
+.prism-contrast-header-icon {
+  width: 18px;
+  height: 18px;
+  color: var(--p-text-light);
+}
+
+.prism-contrast-header .word {
+  font-family: var(--p-font-mono);
+  font-size: 13px;
+  background: var(--p-bg);
+  border: 1px solid var(--p-border);
+  padding: 2px 8px;
+  border-radius: 4px;
+  color: var(--p-text);
+}
+
+.prism-contrast-header .tail {
+  font-size: 14px;
+  color: var(--p-text-secondary);
+}
+
+.prism-contrast-col {
+  padding: var(--p-space-5) var(--p-space-6);
+  box-shadow: inset 3px 0 0 var(--p-text-light);
+}
+
+.prism-contrast-col + .prism-contrast-col {
+  border-left: 1px solid var(--p-border);
+}
+
+.prism-contrast-col .context {
+  font-family: var(--p-font-mono);
+  font-size: 12px;
+  color: var(--p-text-light);
+  margin-bottom: var(--p-space-3);
+  display: inline-block;
+  background: var(--p-bg-secondary);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.prism-contrast-col .meaning {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--p-text);
+}
+
+.prism-contrast-col .meaning em {
+  font-style: normal;
+  font-weight: 600;
+}
+
+/* --- Branch ----------------------------------------------- */
+
+.prism-branch {
+  background: var(--p-surface);
+  border: 1px solid var(--p-border);
+  border-radius: var(--p-radius-lg);
+  box-shadow: var(--p-shadow-sm);
+  padding: var(--p-space-6);
+  margin-bottom: var(--p-space-5);
+}
+
+.prism-branch-root {
+  font-size: 15px;
+  color: var(--p-text);
+  margin-bottom: var(--p-space-5);
+  padding-bottom: var(--p-space-4);
+  border-bottom: 1px solid var(--p-border);
+  gap: var(--p-space-3);
+}
+
+.prism-branch-root-icon {
+  width: 14px;
+  height: 14px;
+  color: var(--p-accent);
+}
+
+.prism-branch-item {
+  padding: var(--p-space-3) 0 var(--p-space-3) 28px;
+}
+
+.prism-branch-item::before {
+  left: 6px;
+  top: 0;
+  bottom: 0;
+  width: 1.5px;
+  background: var(--p-border);
+}
+
+.prism-branch-item:last-child::before {
+  bottom: 50%;
+}
+
+.prism-branch-item::after {
+  left: 6px;
+  top: 18px;
+  width: 14px;
+  height: 1.5px;
+  background: var(--p-border);
+}
+
+.prism-branch-item .node {
+  left: 0;
+  top: 11px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--p-border);
+  background: var(--p-bg);
+  z-index: 1;
+}
+
+.prism-branch-item.leaf .node {
+  border-color: var(--p-accent);
+  background: var(--p-accent);
+  box-shadow: 0 0 0 3px var(--p-accent-bg);
+}
+
+.prism-branch-item.danger .node {
+  border-color: var(--p-danger);
+  background: var(--p-danger);
+  box-shadow: 0 0 0 3px var(--p-danger-bg);
+}
+
+.prism-branch-item.success .node {
+  border-color: var(--p-success);
+  background: var(--p-success);
+  box-shadow: 0 0 0 3px var(--p-success-bg);
+}
+
+.prism-branch .cond {
+  font-family: var(--p-font-mono);
+  font-size: 12px;
+  color: var(--p-accent-text);
+  background: var(--p-accent-bg);
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-right: var(--p-space-3);
+}
+
+.prism-branch-item.danger .cond {
+  color: var(--p-danger-text);
+  background: var(--p-danger-bg);
+}
+
+.prism-branch-item.success .cond {
+  color: var(--p-success-text);
+  background: var(--p-success-bg);
+}
+
+.prism-branch .path {
+  font-size: 15px;
+  color: var(--p-text);
+}
+
+.prism-branch .outcome {
+  font-size: 14px;
+  color: var(--p-text-secondary);
+  margin-top: 4px;
+  gap: 6px;
+  line-height: 1.55;
+}
+
+.prism-branch .outcome-icon {
+  width: 14px;
+  height: 14px;
+  margin-top: 4px;
+  color: var(--p-text-light);
+}
+
+.prism-branch-item ul { margin-top: 4px; }
+
+/* --- Analogy ---------------------------------------------- */
+
+.prism-analogy {
+  background: var(--p-surface);
+  border: 1px solid var(--p-border);
+  border-radius: var(--p-radius-lg);
+  box-shadow: var(--p-shadow-sm);
+  margin-bottom: var(--p-space-5);
+}
+
+.prism-analogy-side {
+  padding: var(--p-space-5) var(--p-space-6);
+}
+
+.prism-analogy-side .role {
+  font-size: 12px;
+  color: var(--p-text-light);
+  margin-bottom: var(--p-space-3);
+  gap: 6px;
+}
+
+.prism-analogy-side .role-icon {
+  width: 6px;
+  height: 6px;
+  background: var(--p-text-light);
+}
+
+.prism-analogy-side.target .role-icon {
+  background: var(--p-accent);
+}
+
+.prism-analogy-side .term {
+  font-family: var(--p-font-display);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--p-text);
+  margin-bottom: 6px;
+}
+
+.prism-analogy-side .gloss {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--p-text-secondary);
+}
+
+.prism-analogy-bridge {
+  background: var(--p-bg-secondary);
+  border-left: 1px solid var(--p-border);
+  border-right: 1px solid var(--p-border);
+  font-family: var(--p-font-display);
+  font-size: 28px;
+  color: var(--p-accent);
+  min-width: 56px;
+}
+
+.prism-analogy-because {
+  padding: var(--p-space-4) var(--p-space-6);
+  background: var(--p-bg-secondary);
+  border-top: 1px solid var(--p-border);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--p-text-secondary);
+  gap: var(--p-space-4);
+}
+
+.prism-analogy-because-icon {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  color: var(--p-accent);
+}
+
+/* --- Term ------------------------------------------------- */
+
+.prism-term {
+  color: var(--p-accent-text);
+  border-bottom: 1px dashed var(--p-border-strong);
+  transition: color var(--p-duration-fast) var(--p-ease), border-color var(--p-duration-fast) var(--p-ease);
+}
+
+.prism-term:hover {
+  border-bottom-color: var(--p-accent);
+  border-bottom-style: solid;
+}
+
+.prism-term-pop {
+  top: calc(100% + 8px);
+  width: 300px;
+  background: var(--p-bg);
+  color: var(--p-text);
+  padding: var(--p-space-4);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.55;
+  border: 1px solid var(--p-border);
+  border-radius: var(--p-radius-lg);
+  box-shadow: var(--p-shadow-lg);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition: opacity var(--p-duration) var(--p-ease),
+              transform var(--p-duration) var(--p-ease),
+              visibility var(--p-duration) var(--p-ease);
+}
+
+.prism-term:hover .prism-term-pop {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.prism-term-pop .term-name {
+  font-family: var(--p-font-mono);
+  font-size: 12px;
+  color: var(--p-text-light);
+  margin-bottom: 4px;
+}
+
+.prism-term-pop .term-def {
+  color: var(--p-text-secondary);
+}
+
+.prism-term[data-first]::after {
+  content: '';
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  background: var(--p-accent);
+  border-radius: 50%;
+  margin-left: 4px;
+  vertical-align: 6px;
+}
+
+/* --- Myth ------------------------------------------------- */
+
+.prism-myth {
+  border: 1px solid var(--p-border);
+  border-radius: var(--p-radius-lg);
+  box-shadow: var(--p-shadow-sm);
+  margin-bottom: var(--p-space-5);
+}
+
+.prism-myth-row {
+  padding: var(--p-space-5);
+  gap: var(--p-space-4);
+}
+
+.prism-myth-row .picon-wrap {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+}
+
+.prism-myth-row .picon-wrap svg {
+  width: 14px;
+  height: 14px;
+}
+
+.prism-myth-myth {
+  background: var(--p-bg-secondary);
+  border-left: 3px solid var(--p-text-light);
+  border-bottom: 1px solid var(--p-border);
+}
+
+/* ---- C: 灯泡 ---- */
+.prism-myth-myth .picon-wrap {
+    background: var(--p-warning-bg);
+    border: 1px solid #ecd9a5;
+    color: #a07515;
+}
+
+.prism-myth-myth .content {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--p-text-secondary);
+}
+
+.prism-myth-truth {
+  background: var(--p-bg);
+  border-left: 3px solid var(--p-accent);
+}
+
+.prism-myth-truth .picon-wrap {
+  background: var(--p-accent);
+  color: #fff;
+}
+
+.prism-myth-truth .content {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--p-text);
+}
+
+.prism-myth-truth .content strong {
+  font-weight: 600;
+}
+
+/* --- Tracks (并列维度评估) ---------- */
+
+.prism-tracks {
+  display: flex;
+  flex-direction: column;
+  margin: var(--p-space-5) 0;
+  border-top: 1px solid var(--p-border);
+  /* 用 CSS counter 给每个 .prism-track 自动分配 lane 色 (1-5 循环) */
+  counter-reset: prism-track-lane;
+}
+
+.prism-track {
+  display: grid;
+  grid-template-columns: 6px 1fr;
+  gap: var(--p-space-5);
+  padding: var(--p-space-4) 0;
+  border-bottom: 1px solid var(--p-border);
+  counter-increment: prism-track-lane;
+}
+
+/* 左侧 lane 色条 */
+.prism-track-lane {
+  border-radius: 3px;
+  background: var(--p-border-strong);  /* fallback */
+}
+
+/* 自动分配 lane 色(按出现顺序循环 1-5) */
+.prism-tracks > .prism-track:nth-child(5n+1) .prism-track-lane { background: var(--p-accent); }
+.prism-tracks > .prism-track:nth-child(5n+2) .prism-track-lane { background: var(--p-success); }
+.prism-tracks > .prism-track:nth-child(5n+3) .prism-track-lane { background: var(--p-purple); }
+.prism-tracks > .prism-track:nth-child(5n+4) .prism-track-lane { background: var(--p-warning); }
+.prism-tracks > .prism-track:nth-child(5n+5) .prism-track-lane { background: var(--p-info); }
+
+/* 显式指定 lane(覆盖自动循环) */
+.prism-track[data-lane="1"] .prism-track-lane { background: var(--p-accent); }
+.prism-track[data-lane="2"] .prism-track-lane { background: var(--p-success); }
+.prism-track[data-lane="3"] .prism-track-lane { background: var(--p-purple); }
+.prism-track[data-lane="4"] .prism-track-lane { background: var(--p-warning); }
+.prism-track[data-lane="5"] .prism-track-lane { background: var(--p-info); }
+
+/* ---------- 内容区 ---------- */
+.prism-track-body {
+  min-width: 0;  /* 防止长内容撑爆 grid 列 */
+}
+
+.prism-track-head {
+  display: flex;
+  align-items: center;
+  gap: var(--p-space-3);
+  margin-bottom: var(--p-space-2, 4px);
+  flex-wrap: wrap;
+}
+
+.prism-track-title {
+  font-family: var(--p-font-display);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--p-text);
+  line-height: 1.35;
+}
+
+/* ---------- flag 状态徽章 ---------- */
+.prism-track-flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--p-font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 3px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+.prism-track-flag svg {
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+}
+
+.prism-track[data-flag="passed"]  .prism-track-flag { color: var(--p-success-text); background: var(--p-success-bg); }
+.prism-track[data-flag="polish"]  .prism-track-flag { color: var(--p-warning-text); background: var(--p-warning-bg); }
+.prism-track[data-flag="at-risk"] .prism-track-flag { color: var(--p-warning-text); background: var(--p-warning-bg); }
+.prism-track[data-flag="blocked"] .prism-track-flag { color: var(--p-danger-text);  background: var(--p-danger-bg); }
+.prism-track[data-flag="note"]    .prism-track-flag { color: var(--p-info-text);    background: var(--p-info-bg); }
+
+/* ---------- 描述 ---------- */
+.prism-track-desc {
+  font-size: 14.5px;
+  color: var(--p-text-secondary);
+  line-height: 1.6;
+}
+
+/* --- Finding / Observation ---------- */
+
+.prism-finding {
+  margin: var(--p-space-5) 0;
+  padding: 4px 0 4px 22px;
+  border-left: 2px solid var(--p-info);
+}
+
+.prism-finding-title {
+  font-family: var(--p-font-display);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--p-text);
+  line-height: 1.4;
+  margin-bottom: 4px;
+}
+
+.prism-finding-body {
+  font-size: 14.5px;
+  color: var(--p-text-secondary);
+  line-height: 1.65;
+}
+
+/* 没有 title 时,body 升级成主内容 */
+.prism-finding:not(:has(.prism-finding-title)) .prism-finding-body {
+  font-size: 15.5px;
+  color: var(--p-text);
+}
+
+/* detail 区:细线分隔,字色更浅,作为从属说明 */
+.prism-finding-detail {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--p-border);
+  font-size: 13.5px;
+  color: var(--p-text-light);
+  line-height: 1.6;
+}
+
+.prism-finding-detail strong {
+  color: var(--p-text-secondary);
+  font-weight: 600;
+}
+
+/* detail 里嵌入的 prism 组件:重置外边距 */
+.prism-finding-detail > .prism-finding,
+.prism-finding-detail > .prism-evidence,
+.prism-finding-detail > .prism-drift-block,
+.prism-finding-detail > .prism-source,
+.prism-finding-detail > pre {
+  margin: 6px 0 0;
+}
+
+/* --- Evidence Cluster ---------- */
+
+.prism-evidence {
+  margin: var(--p-space-5) 0;
+}
+
+/* 结论:蓝 ◆ 前缀 + serif 16px 加粗 */
+.prism-evidence-conclusion {
+  font-family: var(--p-font-display);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--p-text);
+  line-height: 1.4;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.prism-evidence-conclusion::before {
+  content: '◆';
+  color: var(--p-accent);
+  font-size: 11px;
+  flex-shrink: 0;
+  line-height: 1.4;
+  transform: translateY(-1px);
+}
+
+/* 证据列表:顶部细线分隔 + 自动编号 */
+.prism-evidence-items {
+  border-top: 1px solid var(--p-border);
+  padding-top: 8px;
+  counter-reset: pe-item;
+}
+
+/* 单条证据 */
+.prism-evidence-item {
+  position: relative;
+  padding: 5px 0 5px 28px;
+  font-size: 14px;
+  color: var(--p-text);
+  line-height: 1.6;
+  counter-increment: pe-item;
+}
+
+/* mono 编号(tabular-nums 保证两位数纵向对齐) */
+.prism-evidence-item::before {
+  content: counter(pe-item, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 6px;
+  font-family: var(--p-font-mono);
+  font-size: 11px;
+  color: var(--p-text-secondary);
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+}
+
+/* 嵌套块级组件时:增加上下间距,编号位置同步上移 */
+.prism-evidence-item:has(> .prism-source),
+.prism-evidence-item:has(> .prism-drift-block),
+.prism-evidence-item:has(> .prism-finding),
+.prism-evidence-item:has(> pre),
+.prism-evidence-item:has(> blockquote) {
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+.prism-evidence-item:has(> .prism-source)::before,
+.prism-evidence-item:has(> .prism-drift-block)::before,
+.prism-evidence-item:has(> .prism-finding)::before,
+.prism-evidence-item:has(> pre)::before,
+.prism-evidence-item:has(> blockquote)::before {
+  top: 12px;
+}
+
+/* 嵌套块级组件:重置外边距,让它和编号自然对齐 */
+.prism-evidence-item > .prism-source,
+.prism-evidence-item > .prism-drift-block,
+.prism-evidence-item > .prism-finding,
+.prism-evidence-item > pre,
+.prism-evidence-item > blockquote {
+  margin: 0;
+}

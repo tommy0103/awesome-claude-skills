@@ -1,0 +1,739 @@
+/* ============================================================
+   Prism — Base (structural)
+   Pure layout mechanics. No colors, no spacing, no typography.
+   ============================================================ */
+
+/* --- Root ------------------------------------------------- */
+
+.prism {
+  margin: 0 auto;
+}
+
+.prism *,
+.prism *::before,
+.prism *::after {
+  box-sizing: border-box;
+}
+
+/* --- Card ------------------------------------------------- */
+
+.prism-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.prism-card-footer {
+  display: flex;
+  align-items: center;
+}
+
+/* --- Decision --------------------------------------------- */
+
+.prism-decision {
+  position: relative;
+}
+
+.prism-decision::before {
+  content: '';
+  position: absolute;
+  left: 0;
+}
+
+.prism-decision-header {
+  display: flex;
+  align-items: center;
+}
+
+.prism-decision-title {
+  flex: 1;
+  margin: 0;
+}
+
+.prism-decision-verdict {
+  white-space: nowrap;
+}
+
+/* --- Callout ---------------------------------------------- */
+
+.prism-callout {
+  display: flex;
+}
+
+.prism-callout-icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.prism-callout-content {
+  flex: 1;
+  min-width: 0;
+}
+
+/* --- Collapse --------------------------------------------- */
+
+.prism-collapse {
+  overflow: hidden;
+}
+
+.prism-collapse > summary {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  list-style: none;
+}
+
+.prism-collapse > summary::-webkit-details-marker { display: none; }
+
+.prism-collapse > summary::before {
+  content: '';
+  display: block;
+  flex-shrink: 0;
+}
+
+.prism-collapse-body {
+  display: grid;
+  grid-template-rows: 0fr;
+}
+
+.prism-collapse[open] > .prism-collapse-body {
+  grid-template-rows: 1fr;
+}
+
+.prism-collapse-body > .prism-collapse-inner {
+  overflow: hidden;
+}
+
+/* --- Collapse group --------------------------------------- */
+
+.prism-collapse-group {
+  overflow: hidden;
+}
+
+/* --- Badge / Tag ------------------------------------------ */
+
+.prism-badge {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.prism-tag {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* --- Reference Chip --------------------------------------- */
+
+.prism-ref {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.prism-ref:hover {
+  text-decoration: none;
+}
+
+/* --- Source Block ------------------------------------------ */
+
+.prism-source {
+  overflow: hidden;
+}
+
+.prism-source > summary {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  list-style: none;
+}
+
+.prism-source > summary::-webkit-details-marker { display: none; }
+
+.prism-source > summary::before {
+  content: '';
+  display: block;
+  flex-shrink: 0;
+}
+
+.prism-source > summary .prism-source-path {
+  flex: 1;
+}
+
+.prism-source-body {
+  display: grid;
+  grid-template-rows: 0fr;
+}
+
+.prism-source[open] > .prism-source-body {
+  grid-template-rows: 1fr;
+}
+
+.prism-source-body > .prism-source-inner {
+  overflow: hidden;
+}
+
+.prism-source-body pre {
+  margin: 0;
+  overflow-x: auto;
+}
+
+/* --- Key-Value -------------------------------------------- */
+
+.prism-kv {
+  display: grid;
+  grid-template-columns: auto 1fr;
+}
+
+.prism-kv dt {
+  white-space: nowrap;
+}
+
+.prism-kv dd {
+  margin: 0;
+}
+
+/* --- Steps / Timeline ------------------------------------- */
+
+.prism-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  position: relative;
+}
+
+.prism-steps::before {
+  content: '';
+  position: absolute;
+}
+
+.prism-step {
+  position: relative;
+}
+
+.prism-step::before {
+  content: '';
+  position: absolute;
+}
+
+.prism-step.completed::after {
+  content: '';
+  position: absolute;
+  transform: rotate(45deg);
+}
+
+.prism-step.danger::after {
+  content: '';
+  position: absolute;
+}
+
+/* --- Bar Chart -------------------------------------------- */
+
+.prism-bars {
+  display: flex;
+  flex-direction: column;
+}
+
+.prism-bar {
+  display: grid;
+  align-items: center;
+}
+
+.prism-bar-label {
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.prism-bar-track {
+  overflow: hidden;
+}
+
+.prism-bar-fill {
+  height: 100%;
+}
+
+.prism-bar-value {
+  text-align: right;
+}
+
+/* --- Stacked Bar ------------------------------------------ */
+
+.prism-stacked-track {
+  display: flex;
+  overflow: hidden;
+}
+
+.prism-stacked-segment {
+  height: 100%;
+}
+
+.prism-stacked-legend {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.prism-stacked-legend-item {
+  display: flex;
+  align-items: center;
+}
+
+/* --- Metric ----------------------------------------------- */
+
+.prism-metrics {
+  display: grid;
+}
+
+.prism-metric {
+  text-align: center;
+}
+
+/* --- Tracks ----------------------------------------------- */
+
+.prism-track {
+  display: flex;
+}
+
+.prism-track-head {
+  display: flex;
+  align-items: center;
+}
+
+.prism-track-flag {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* --- Evidence --------------------------------------------- */
+
+.prism-evidence-items {
+  display: flex;
+  flex-direction: column;
+}
+
+.prism-finding-detail {
+  display: block;
+}
+
+/* --- Contrast --------------------------------------------- */
+
+.prism-contrast {
+  overflow: hidden;
+}
+
+.prism-contrast-header {
+  display: flex;
+  align-items: center;
+}
+
+.prism-contrast-header-icon {
+  flex-shrink: 0;
+}
+
+.prism-contrast-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+/* --- Branch ----------------------------------------------- */
+
+.prism-branch ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.prism-branch-item {
+  position: relative;
+}
+
+.prism-branch-item::before {
+  content: '';
+  position: absolute;
+}
+
+.prism-branch-item::after {
+  content: '';
+  position: absolute;
+}
+
+.prism-branch-item .node {
+  position: absolute;
+}
+
+.prism-branch-root {
+  display: flex;
+  align-items: center;
+}
+
+.prism-branch-root-icon {
+  flex-shrink: 0;
+}
+
+.prism-branch .outcome {
+  display: flex;
+  align-items: flex-start;
+}
+
+.prism-branch .outcome-icon {
+  flex-shrink: 0;
+}
+
+/* --- Analogy ---------------------------------------------- */
+
+.prism-analogy {
+  overflow: hidden;
+}
+
+.prism-analogy-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: stretch;
+}
+
+.prism-analogy-bridge {
+  display: grid;
+  place-items: center;
+}
+
+.prism-analogy-side .role {
+  display: flex;
+  align-items: center;
+}
+
+.prism-analogy-side .role-icon {
+  border-radius: 50%;
+}
+
+.prism-analogy-because {
+  display: flex;
+  align-items: flex-start;
+}
+
+.prism-analogy-because-icon {
+  flex-shrink: 0;
+}
+
+/* --- Term ------------------------------------------------- */
+
+.prism-term {
+  position: relative;
+  display: inline;
+  cursor: help;
+}
+
+.prism-term-pop {
+  position: absolute;
+  left: 0;
+  z-index: 100;
+  pointer-events: none;
+  cursor: default;
+}
+
+.prism-term:hover .prism-term-pop {
+  pointer-events: auto;
+}
+
+.prism-term-pop .term-name {
+  display: block;
+}
+
+/* --- Myth ------------------------------------------------- */
+
+.prism-myth {
+  overflow: hidden;
+}
+
+.prism-myth-row {
+  display: flex;
+  align-items: flex-start;
+}
+
+.prism-myth-row .picon-wrap {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+/* --- Table ------------------------------------------------ */
+
+.prism table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.prism th {
+  text-align: left;
+}
+
+.prism td {
+  vertical-align: top;
+}
+
+/* --- Code Block ------------------------------------------- */
+
+.prism-code {
+  overflow: hidden;
+}
+
+.prism-code-header {
+  display: flex;
+  align-items: center;
+}
+
+.prism-code pre {
+  margin: 0;
+  overflow-x: auto;
+}
+
+/* --- Flow ------------------------------------------------- */
+
+.prism-flow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.prism-flow-node {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.prism-flow-arrow {
+  flex-shrink: 0;
+  position: relative;
+  overflow: visible;
+}
+
+.prism-flow-arrow::after {
+  content: '';
+  position: absolute;
+  transform: rotate(-45deg);
+}
+
+.prism-flow-label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.prism-flow.vertical {
+  flex-direction: column;
+  align-items: center;
+}
+
+.prism-flow.vertical .prism-flow-arrow {
+  min-width: 0 !important;
+}
+
+.prism-flow.vertical .prism-flow-label {
+  position: absolute;
+  bottom: auto;
+  right: auto;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.prism-flow.vertical .prism-flow-arrow::after {
+  top: auto;
+  bottom: 0;
+  transform: rotate(45deg);
+}
+
+/* --- Grid ------------------------------------------------- */
+
+.prism-grid {
+  display: grid;
+}
+
+.prism-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+.prism-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+.prism-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+
+@media (max-width: 600px) {
+  .prism-grid.cols-2,
+  .prism-grid.cols-3,
+  .prism-grid.cols-4 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- List ------------------------------------------------- */
+
+.prism-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.prism-list li {
+  position: relative;
+}
+
+.prism-list li::before {
+  content: '';
+  position: absolute;
+}
+
+.prism-checklist li::before {
+  content: none;
+}
+
+.prism-checklist li::after {
+  content: '';
+  position: absolute;
+}
+
+.prism-checklist li.checked::before {
+  content: '';
+  position: absolute;
+  transform: rotate(45deg);
+}
+
+/* --- Divider ---------------------------------------------- */
+
+.prism-divider {
+  display: flex;
+  align-items: center;
+}
+
+.prism-divider::before,
+.prism-divider::after {
+  content: '';
+  flex: 1;
+}
+
+/* --- Comparison ------------------------------------------- */
+
+.prism-compare {
+  display: grid;
+}
+
+@media (max-width: 600px) {
+  .prism-compare {
+    grid-template-columns: 1fr;
+  }
+}
+
+.prism-compare-col ul {
+  margin: 0;
+}
+
+/* --- Tabs ------------------------------------------------- */
+
+.prism-tabs-header {
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.prism-tabs-btn {
+  flex-shrink: 0;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* --- Params ----------------------------------------------- */
+
+.prism-param {
+  display: grid;
+  align-items: center;
+}
+
+.prism-param-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.prism-param-range {
+  width: 100%;
+}
+
+.prism-param-toggle {
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+.prism-param-toggle-track {
+  display: block;
+  position: relative;
+}
+
+.prism-param-toggle-thumb {
+  display: block;
+  position: absolute;
+  top: 50%;
+}
+
+/* --- Pages ------------------------------------------------ */
+
+.prism-pages-bar {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.prism-pages-btn {
+  flex-shrink: 0;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* --- TOC -------------------------------------------------- */
+
+.prism-toc {
+  position: fixed;
+  z-index: 100;
+}
+
+.prism-toc-panel {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  overflow-y: auto;
+}
+
+.prism-toc-open .prism-toc-panel {
+  display: block;
+}
+
+.prism-toc ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.prism-toc a {
+  display: block;
+  text-decoration: none;
+}
+
+/* --- File List -------------------------------------------- */
+
+.prism-file-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.prism-file-group-files {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.prism-file-item {
+  display: grid;
+}
